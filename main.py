@@ -45,6 +45,12 @@ Head-to-head verdicts:
 WINNER: candidate 1 (Rust). It is the only line that is simultaneously
 specific (borrow checker), fresh (escalation to lifestyle and choices),
 funny on first read, and tight, with the punch in the final words.
+
+Revision note (coordinator, after the builder's first draft): the
+draft validated the line but never checked for stray leading or
+trailing whitespace, so a copy-paste slip could have shipped a padded
+line; validate() now rejects that too. The winning line itself is
+unchanged: the revision only hardens the gate around it.
 """
 
 import os
@@ -63,6 +69,8 @@ def validate(line):
         raise ValueError("line must be a single line")
     if len(line) > MAX_CHARS:
         raise ValueError("line is %d chars, over the 160 limit" % len(line))
+    if line != line.strip():
+        raise ValueError("line must not have leading or trailing whitespace")
     if "\u2014" in line:
         raise ValueError("line must not contain an em dash")
     return line
